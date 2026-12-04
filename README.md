@@ -1,14 +1,17 @@
 # ts-model-checker
 
+[![version](https://img.shields.io/npm/v/@ts-model-checker/core?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/core)
+[![downloads](https://img.shields.io/npm/dt/@ts-model-checker/core.svg?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/core)
+
 A TLA+-style formal model checker in TypeScript with an eval-free AST evaluator, BFS state-space explorer, Tarjan SCC liveness checker, TLA+ & JSON import/export, and a visual no-code React UI.
 
 ![Template verification demo](./example.gif)
 
 ## Packages
 
-- `@ts-model-checker/core` — Pure formal engine (AST validator, evaluator, BFS model checker, liveness checker, trace validator, `.tla`/`.cfg` & JSON import/export).
-- `@ts-model-checker/worker` — Web Worker wrapper with progress updates and `AbortSignal` support.
-- `@ts-model-checker/react` — Visual React Flow editor, structured expression builder, properties panel, and time-travel `TracePlayer`.
+- `@ts-model-checker/core` [![version](https://img.shields.io/npm/v/@ts-model-checker/core?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/core) [![downloads](https://img.shields.io/npm/dt/@ts-model-checker/core.svg?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/core) — Pure formal engine (AST validator, evaluator, BFS model checker, liveness checker, trace validator, `.tla`/`.cfg` & JSON import/export).
+- `@ts-model-checker/worker` [![version](https://img.shields.io/npm/v/@ts-model-checker/worker?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/worker) [![downloads](https://img.shields.io/npm/dt/@ts-model-checker/worker.svg?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/worker) — Web Worker wrapper with progress updates and `AbortSignal` support.
+- `@ts-model-checker/react` [![version](https://img.shields.io/npm/v/@ts-model-checker/react?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/react) [![downloads](https://img.shields.io/npm/dt/@ts-model-checker/react.svg?style=flat&colorA=004D40&colorB=004D40)](https://npmjs.com/package/@ts-model-checker/react) — Visual React Flow editor, structured expression builder, properties panel, and time-travel `TracePlayer`.
 
 ## Installation
 
