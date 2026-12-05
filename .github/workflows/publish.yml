@@ -1,6 +1,11 @@
 name: Publish Packages to npm
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
   release:
     types: [published]
   workflow_dispatch:
@@ -31,10 +36,18 @@ jobs:
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
 
-      - name: Sync package versions from release tag or input
+      - name: Sync package versions
         run: |
-          RAW_VERSION="${{ github.event_name == 'release' && github.event.release.tag_name || inputs.version }}"
-          VERSION="${RAW_VERSION#v}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CURRENT_VERSION=$(npm view @ts-model-checker/core version)
+            VERSION=$(node -e '
+              const [maj, min, pat] = process.argv[1].split(".").map(Number);
+              console.log(`${maj}.${min}.${pat + 1}`);
+            ' "$CURRENT_VERSION")
+          else
+            RAW_VERSION="${{ github.event_name == 'release' && github.event.release.tag_name || inputs.version }}"
+            VERSION="${RAW_VERSION#v}"
+          fi
           if [ -n "$VERSION" ]; then
             echo "Syncing package versions to $VERSION"
             node -e '
@@ -63,6 +76,12 @@ jobs:
 
       - name: Run tests
         run: pnpm test
+
+      - name: Copy README.md to packages
+        run: |
+          cp README.md packages/core/README.md
+          cp README.md packages/worker/README.md
+          cp README.md packages/react/README.md
 
       - name: Publish packages to npm
         run: pnpm -r --filter './packages/*' publish --access public --no-git-checks
